@@ -1,6 +1,6 @@
 id = "smartblockplacement"
 name = "Smart Block Placement"
-version = "2.1.0"
+version = "2.1.0-26.3"
 authors = ["Enderium (original)", "ItsTheLemon (Horizon port)"]
 license = "MIT"
 # Cloth Config's textures and language files (LGPL-3.0, src/cloth).
@@ -13,8 +13,8 @@ credits = "Original mod: Smart Block Placement by Enderium, https://modrinth.com
 homepage = "https://github.com/ItsTheLemon/horizon-smart-block-placement"
 
 [native]
-game = "26.4.1"
-horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+game = "26.3"
+horizon = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 # mixin/GameRendererMixin (TAIL of GameRenderer.render): the decision is the render_frame_post hook in
