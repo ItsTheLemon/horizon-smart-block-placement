@@ -1,0 +1,88 @@
+id = "smartblockplacement"
+name = "Smart Block Placement"
+version = "2.1.0"
+authors = ["Enderium (original)", "ItsTheLemon (Horizon port)"]
+license = "MIT"
+# Cloth Config's textures and language files (LGPL-3.0, src/cloth).
+namespaces = ["smartblockplacement_cloth"]
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+description = "Hold the use key to place clean lines of blocks, without stray blocks towards you. Unofficial Horizon port of Smart Block Placement by Enderium, https://github.com/Ender-Fake/SmartBlockPlacement."
+credits = "Original mod: Smart Block Placement by Enderium, https://modrinth.com/mod/smartblockplacement"
+homepage = "https://github.com/ItsTheLemon/horizon-smart-block-placement"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# mixin/GameRendererMixin (TAIL of GameRenderer.render): the decision is the render_frame_post hook in
+# src/lib.rs; this calls Minecraft.startUseItem (MinecraftAccessor.callStartUseItem) when it said to.
+[[native.mixin]]
+id = "game_renderer_mixin"
+target = "horizon_client::game::native_hooks::render_frame_post::Game<'_>::native_render_frame_post"
+kind = "AFTER_CALL"
+selector = "self.fire_render_frame_post"
+ordinal = 0
+require = 1
+result = "()"
+helper = "src/mixin/game_renderer_mixin.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# mixin/MinecraftMixin (cancel Minecraft.startUseItem inside handleKeybinds): Horizon's handleKeybinds
+# (InteractionInput.tick) calls startUseItem through RemoteInputWorld::start_use, for clicks and held repeats.
+[[native.mixin]]
+id = "minecraft_mixin"
+target = "horizon_client::game::remote::<RemoteInputWorld as InteractionWorld>::start_use"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/minecraft_mixin.rs"
+bindings = [{ name = "world", ty = "&RemoteInputWorld<'_, '_>", value = "&*self" }]
+
+# ... its ci.cancel() also leaves out the rest of handleKeybinds: continueAttack.
+[[native.mixin]]
+id = "minecraft_mixin_attack"
+target = "horizon_client::game::remote::<RemoteInputWorld as InteractionWorld>::continue_attack"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/minecraft_mixin_attack.rs"
+
+# mixin/MultiPlayerGameModeMixin (performUseItemOn: the block's own use result, `use.consumesAction()`):
+# Horizon's prediction of the block's useItemOn/useWithoutItem is remote_block_reacts_hand.
+[[native.mixin]]
+id = "multi_player_game_mode_mixin"
+target = "horizon_client::game::remote::Game<'_>::remote_block_reacts_hand"
+kind = "RETURN"
+helper = "src/mixin/multi_player_game_mode_mixin.rs"
+bindings = [{ name = "value", ty = "(InteractionResult, DryUse)", value = "$value" }]
+
+# mixin/BlockItemMixin (BlockItem.useOn, before BlockItem.place): Horizon's client placement attempt,
+# remote_can_place, called from MultiPlayerGameMode.useItemOn's prediction.
+[[native.mixin]]
+id = "block_item_mixin"
+target = "horizon_client::game::remote::Game<'_>::remote_can_place"
+kind = "HEAD"
+helper = "src/mixin/block_item_mixin.rs"
+
+# Mod Menu's config screen factory: the mod's page in Options > Mods is its own screen.
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+# ... and closing it goes back to the Mods page.
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/close_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
