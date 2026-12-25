@@ -8,7 +8,7 @@ A port of the Fabric mod [Smart Block Placement](https://modrinth.com/mod/smartb
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![A line placed with one hold](screenshots/wall.jpg)
+![Hold right click and move: without the mod the row gets gaps and strays, with it every block lands in line](screenshots/compare.gif)
 
 ## Download
 
@@ -50,8 +50,8 @@ Smart Block Placement ties placing to your aim. Hold the use key, move your view
 
 Taken in game with this port, on Minecraft 26.4.1.
 
-![Before placing](screenshots/start.jpg)
-*Before placing*
+![The same mouse movement without and with the mod](screenshots/compare.jpg)
+*The same mouse movement without and with the mod*
 
 ![The settings screen](screenshots/config.jpg)
 *The settings screen*
