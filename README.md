@@ -14,6 +14,7 @@ A port of the Fabric mod [Smart Block Placement](https://modrinth.com/mod/smartb
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [2.1.0-h1](https://github.com/ItsTheLemon/horizon-smart-block-placement/releases/tag/v2.1.0-h1) | [smartblockplacement-2.1.0-h1.hmod](https://github.com/ItsTheLemon/horizon-smart-block-placement/releases/download/v2.1.0-h1/smartblockplacement-2.1.0-h1.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [2.1.0](https://github.com/ItsTheLemon/horizon-smart-block-placement/releases/tag/v2.1.0) | [smartblockplacement-2.1.0.hmod](https://github.com/ItsTheLemon/horizon-smart-block-placement/releases/download/v2.1.0/smartblockplacement-2.1.0.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [2.1.0-26.3](https://github.com/ItsTheLemon/horizon-smart-block-placement/releases/tag/v2.1.0-26.3) | [smartblockplacement-2.1.0-26.3.hmod](https://github.com/ItsTheLemon/horizon-smart-block-placement/releases/download/v2.1.0-26.3/smartblockplacement-2.1.0-26.3.hmod) |
 
